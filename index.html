@@ -2,687 +2,824 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 <meta name="theme-color" content="#185FA5"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="SDS 310"/>
-<meta name="description" content="SDS 310 Preclinical Removable Prosthodontics - Interactive Learning App"/>
+<meta name="description" content="SDS 310 Preclinical Removable Prosthodontics — Interactive Learning App"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icons/icon-192.png"/>
 <title>SDS 310 — Prosthodontics</title>
 <style>
-  :root {
-    --blue: #185FA5;
-    --blue-light: #E6F1FB;
-    --blue-mid: #378ADD;
-    --blue-dark: #0C447C;
-    --green: #3B6D11;
-    --green-light: #EAF3DE;
-    --red: #A32D2D;
-    --red-light: #FCEBEB;
-    --amber: #BA7517;
-    --amber-light: #FAEEDA;
-    --teal: #0F6E56;
-    --teal-light: #E1F5EE;
-    --bg: #F8F9FC;
-    --bg2: #FFFFFF;
-    --bg3: #EEF1F6;
-    --text: #1A1D23;
-    --text2: #5A6278;
-    --text3: #9099AE;
-    --border: rgba(30,40,80,0.10);
-    --border2: rgba(30,40,80,0.18);
-    --radius: 12px;
-    --radius-sm: 8px;
-    --shadow: 0 2px 12px rgba(24,95,165,0.08);
-    --shadow-lg: 0 4px 24px rgba(24,95,165,0.14);
+:root {
+  --blue:#185FA5; --blue-light:#E6F1FB; --blue-mid:#378ADD; --blue-dark:#0C447C;
+  --green:#3B6D11; --green-light:#EAF3DE;
+  --red:#A32D2D; --red-light:#FCEBEB;
+  --bg:#F8F9FC; --bg2:#FFFFFF; --bg3:#EEF1F6;
+  --text:#1A1D23; --text2:#5A6278; --text3:#9099AE;
+  --border:rgba(30,40,80,0.12); --border2:rgba(30,40,80,0.22);
+  --r:12px; --rs:8px;
+  --sh:0 2px 10px rgba(24,95,165,0.08);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1117; --bg2:#1A1E2E; --bg3:#252A3A;
+    --text:#E8ECF4; --text2:#9099AE; --text3:#5A6278;
+    --border:rgba(200,210,255,0.10); --border2:rgba(200,210,255,0.20);
+    --blue-light:#0C2040; --green-light:#0D2008; --red-light:#200808;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0F1117;
-      --bg2: #1A1E2E;
-      --bg3: #252A3A;
-      --text: #E8ECF4;
-      --text2: #9099AE;
-      --text3: #5A6278;
-      --border: rgba(200,210,255,0.10);
-      --border2: rgba(200,210,255,0.18);
-      --blue-light: #0C2040;
-      --green-light: #0D2008;
-      --red-light: #200808;
-      --shadow: 0 2px 12px rgba(0,0,0,0.3);
-      --shadow-lg: 0 4px 24px rgba(0,0,0,0.4);
-    }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--bg); }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; max-width: 480px; margin: 0 auto; }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:100vh;}
+body{max-width:480px;margin:0 auto;}
 
-  /* Install Banner */
-  #installBanner { display: none; position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: var(--blue); color: white; padding: 12px 18px; border-radius: 24px; font-size: 13px; z-index: 999; box-shadow: var(--shadow-lg); align-items: center; gap: 10px; white-space: nowrap; }
-  #installBanner button { background: white; color: var(--blue); border: none; border-radius: 16px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  #installBanner .close-x { background: none; border: none; color: rgba(255,255,255,0.7); font-size: 16px; cursor: pointer; padding: 0; margin-left: 4px; }
+/* ── TOPBAR ── */
+.topbar{background:var(--blue);padding:12px 16px 10px;position:sticky;top:0;z-index:100;}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;}
+.app-title{color:#fff;font-size:15px;font-weight:600;}
+.app-sub{color:rgba(255,255,255,0.75);font-size:11px;margin-top:1px;}
+.offline-pill{background:rgba(255,255,255,0.18);color:#fff;font-size:10px;padding:3px 9px;border-radius:10px;}
 
-  /* Top Bar */
-  .topbar { background: var(--blue); padding: 12px 16px 10px; position: sticky; top: 0; z-index: 100; }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; }
-  .app-title { color: white; font-size: 15px; font-weight: 600; }
-  .app-sub { color: rgba(255,255,255,0.7); font-size: 11px; margin-top: 1px; }
-  .offline-badge { background: rgba(255,255,255,0.2); color: white; font-size: 10px; padding: 3px 8px; border-radius: 10px; }
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--bg2);border-top:1px solid var(--border);display:flex;z-index:100;}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 4px 10px;cursor:pointer;border:none;background:none;color:var(--text2);transition:color .15s;}
+.ni.on{color:var(--blue);}
+.ni svg{width:22px;height:22px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;}
+.ni span{font-size:10px;margin-top:3px;font-weight:500;}
+.ni.on span{font-weight:700;}
 
-  /* Bottom Nav */
-  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--bg2); border-top: 1px solid var(--border); display: flex; z-index: 100; }
-  .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 4px 10px; cursor: pointer; transition: all 0.15s; border: none; background: none; color: var(--text2); }
-  .nav-item.active { color: var(--blue); }
-  .nav-item svg { width: 22px; height: 22px; stroke-width: 1.8; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-  .nav-item span { font-size: 10px; margin-top: 3px; font-weight: 500; }
-  .nav-item.active span { font-weight: 700; }
+/* ── LAYOUT ── */
+.content{padding:16px 16px 84px;}
+.sec{display:none;}.sec.on{display:block;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);}
+.label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;margin:18px 0 10px;}
 
-  /* Main content */
-  .content { padding: 16px 16px 80px; }
+/* ── HOME ── */
+.hero{background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:var(--r);padding:20px;margin-bottom:16px;color:#fff;}
+.hero h2{font-size:18px;font-weight:700;margin-bottom:4px;}
+.hero p{font-size:13px;opacity:.8;line-height:1.5;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;box-shadow:var(--sh);}
+.sc-n{font-size:22px;font-weight:700;color:var(--blue);}
+.sc-l{font-size:11px;color:var(--text2);margin-top:3px;}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.qa{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;cursor:pointer;box-shadow:var(--sh);}
+.qa:active{transform:scale(.97);}
+.qa-i{font-size:26px;margin-bottom:7px;}
+.qa-l{font-size:13px;font-weight:600;color:var(--text);}
+.qa-s{font-size:11px;color:var(--text2);margin-top:3px;}
+.prog-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--sh);}
+.prog-row{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--text);margin-bottom:10px;}
+.prog-pct{color:var(--blue);}
+.prog-bar{height:10px;border-radius:5px;background:var(--bg3);overflow:hidden;}
+.prog-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--blue-mid),var(--blue));transition:width .4s;}
 
-  /* Section visibility */
-  .section { display: none; }
-  .section.active { display: block; }
+/* ── TUTOR ── */
+.tscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:none;}
+.tscroll::-webkit-scrollbar{display:none;}
+.tpill{display:flex;flex-direction:column;align-items:center;min-width:78px;max-width:78px;padding:10px 6px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);cursor:pointer;flex-shrink:0;transition:all .15s;}
+.tpill:active{transform:scale(.96);}
+.tpill.sel{border-color:var(--blue);background:var(--blue-light);}
+.tpill-i{font-size:20px;margin-bottom:5px;}
+.tpill-l{font-size:10px;font-weight:600;color:var(--text);text-align:center;line-height:1.3;}
+.tpill.sel .tpill-l{color:var(--blue-dark);}
+.chat-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px;}
+.chat-hd{background:var(--blue);padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.chat-hd .dot{width:8px;height:8px;border-radius:50%;background:#5DCAA5;}
+.chat-hd span{color:#fff;font-size:13px;font-weight:500;}
+.chat-body{padding:14px;min-height:160px;}
+.chat-body p{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:6px;}
+.chat-body p:last-child{margin-bottom:0;}
+.chat-body .blt{padding:5px 0 5px 12px;border-left:3px solid var(--blue-mid);margin:4px 0;font-size:13px;color:var(--text);line-height:1.6;}
+.ph{font-size:14px;color:var(--text3);font-style:italic;}
+/* typing dots */
+.typing{display:flex;gap:5px;padding:6px 0;align-items:center;}
+.typing b{width:8px;height:8px;background:var(--blue-mid);border-radius:50%;display:inline-block;animation:bop 1s infinite;}
+.typing b:nth-child(2){animation-delay:.18s;}
+.typing b:nth-child(3){animation-delay:.36s;}
+@keyframes bop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--border);}
+.chip{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;}
+.chip:active{background:var(--blue-light);color:var(--blue-dark);}
+.inp-row{display:flex;gap:8px;}
+.txt-inp{flex:1;padding:12px 14px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:14px;font-family:inherit;}
+.txt-inp:focus{outline:none;border-color:var(--blue);}
+.send-btn{padding:12px 16px;border-radius:var(--rs);border:none;background:var(--blue);color:#fff;font-size:16px;cursor:pointer;}
+.send-btn:active{transform:scale(.95);}
+.send-btn:disabled{opacity:.5;}
 
-  /* Cards */
-  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+/* ── FLASHCARDS ── */
+.fc-flt{display:flex;gap:6px;margin-bottom:14px;}
+.fc-flt button{flex:1;padding:9px 6px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;}
+.fc-flt button.on{background:var(--blue);color:#fff;border-color:var(--blue);}
 
-  /* HOME */
-  .welcome-hero { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; color: white; }
-  .welcome-hero h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-  .welcome-hero p { font-size: 13px; opacity: 0.8; line-height: 1.5; }
-  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center; box-shadow: var(--shadow); }
-  .stat-num { font-size: 22px; font-weight: 700; color: var(--blue); }
-  .stat-label { font-size: 11px; color: var(--text2); margin-top: 3px; }
-  .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .qa-btn { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow); }
-  .qa-btn:active { transform: scale(0.97); }
-  .qa-btn .qa-icon { font-size: 28px; margin-bottom: 8px; }
-  .qa-btn .qa-label { font-size: 13px; font-weight: 600; color: var(--text); }
-  .qa-btn .qa-sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
-  .progress-overall { margin-bottom: 16px; }
-  .prog-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 6px; }
-  .prog-bar { height: 8px; border-radius: 4px; background: var(--bg3); overflow: hidden; }
-  .prog-fill { height: 100%; border-radius: 4px; background: var(--blue); transition: width 0.4s ease; }
-  .section-label { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.8px; text-transform: uppercase; margin: 18px 0 10px; }
+/* FIX: card container has fixed height, overflow visible so face is not clipped */
+.fc-scene{height:220px;margin-bottom:14px;cursor:pointer;perspective:1200px;}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);}
+.fc-card.flipped{transform:rotateY(180deg);}
+/* FIX: both faces must be position:absolute with backface-visibility:hidden */
+.fc-front,.fc-back{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:var(--r);border:1.5px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:22px 20px;text-align:center;background:var(--bg2);box-shadow:var(--sh);
+}
+.fc-back{transform:rotateY(180deg);background:var(--blue-light);border-color:var(--blue);}
+.fc-tag{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--text3);text-transform:uppercase;margin-bottom:12px;}
+.fc-q{font-size:15px;font-weight:500;color:var(--text);line-height:1.5;}
+.fc-a{font-size:13px;color:var(--blue-dark);line-height:1.65;}
+.fc-hint{font-size:11px;color:var(--text3);margin-top:14px;}
+.fc-ctrl{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.fc-btn{padding:10px 22px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-weight:500;cursor:pointer;}
+.fc-btn:active{transform:scale(.97);}
+.fc-cnt{font-size:13px;color:var(--text2);font-weight:600;}
+.fc-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+.fc-dot{width:8px;height:8px;border-radius:50%;background:var(--bg3);}
+.fc-dot.seen{background:var(--blue);}
 
-  /* TUTOR */
-  .topic-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; scrollbar-width: none; }
-  .topic-scroll::-webkit-scrollbar { display: none; }
-  .topic-pill { display: flex; flex-direction: column; align-items: center; min-width: 80px; max-width: 80px; padding: 10px 6px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg2); cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
-  .topic-pill:active { transform: scale(0.96); }
-  .topic-pill.sel { border-color: var(--blue); background: var(--blue-light); }
-  .topic-pill .tp-icon { font-size: 20px; margin-bottom: 5px; }
-  .topic-pill .tp-label { font-size: 10px; font-weight: 600; color: var(--text); text-align: center; line-height: 1.3; }
-  .topic-pill.sel .tp-label { color: var(--blue-dark); }
+/* ── QUIZ ── */
+.q-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.q-dots{display:flex;gap:4px;flex:1;margin-right:10px;}
+.qd{height:5px;flex:1;border-radius:3px;background:var(--bg3);transition:background .2s;}
+.qd.ok{background:var(--green);}
+.qd.bad{background:var(--red);}
+.qd.cur{background:var(--blue);}
+.q-slbl{font-size:12px;font-weight:600;color:var(--text2);}
+.q-txt{font-size:15px;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:16px;}
+.opt{width:100%;text-align:left;padding:13px 15px;margin-bottom:9px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-light);}
+.opt.correct{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.opt.wrong{background:var(--red-light);border-color:var(--red);color:var(--red);}
+.q-fb{padding:12px 14px;border-radius:var(--rs);font-size:13px;line-height:1.6;margin-bottom:14px;}
+.q-fb.ok{background:var(--green-light);color:var(--green);border:1px solid var(--green);}
+.q-fb.bad{background:var(--red-light);color:var(--red);border:1px solid var(--red);}
+.next-btn{width:100%;padding:14px;border-radius:var(--rs);border:none;background:var(--blue);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;}
+.next-btn:active{transform:scale(.99);}
+.score-box{text-align:center;padding:32px 20px;}
+.score-big{font-size:68px;font-weight:800;color:var(--blue);line-height:1;}
+.score-den{font-size:20px;color:var(--text2);margin-bottom:8px;}
+.score-msg{font-size:15px;color:var(--text2);line-height:1.5;margin-bottom:24px;}
+.retry-btn{width:100%;padding:14px;border-radius:var(--rs);border:1.5px solid var(--blue);background:var(--bg2);color:var(--blue);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;}
 
-  .chat-area { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); min-height: 200px; margin-bottom: 12px; overflow: hidden; }
-  .chat-header { background: var(--blue); padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
-  .chat-header .dot { width: 8px; height: 8px; border-radius: 50%; background: #5DCAA5; }
-  .chat-header span { color: white; font-size: 13px; font-weight: 500; }
-  .chat-body { padding: 14px; min-height: 150px; }
-  .chat-body p { font-size: 14px; color: var(--text); line-height: 1.7; }
-  .chat-placeholder { font-size: 14px; color: var(--text3); font-style: italic; }
-  .chat-body .bullet { padding-left: 12px; border-left: 2px solid var(--blue-mid); margin-top: 6px; font-size: 13px; color: var(--text); line-height: 1.6; }
-  .typing { display: flex; gap: 4px; padding: 8px 0; align-items: center; }
-  .typing span { width: 7px; height: 7px; background: var(--blue-mid); border-radius: 50%; animation: bounce 1s infinite; }
-  .typing span:nth-child(2) { animation-delay: 0.15s; }
-  .typing span:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-5px)} }
+/* ── LOGBOOK ── */
+.lg-group{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:var(--sh);}
+.lg-hd{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-bottom:1px solid var(--border);}
+.lg-hd-t{font-size:14px;font-weight:600;color:var(--text);}
+.lg-badge{font-size:11px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--text2);font-weight:500;}
+.lg-badge.done{background:var(--green-light);color:var(--green);}
+.lg-row{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;}
+.lg-row:last-child{border-bottom:none;}
+.lg-row:active{background:var(--bg3);}
+.lg-row.chk{opacity:.6;}
+.lg-cb{width:20px;height:20px;border-radius:6px;border:2px solid var(--border2);background:var(--bg3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.lg-row.chk .lg-cb{background:var(--blue);border-color:var(--blue);}
+.ck-icon{display:none;width:12px;height:12px;}
+.lg-row.chk .ck-icon{display:block;}
+.lg-txt{flex:1;font-size:13px;color:var(--text);line-height:1.5;}
+.lg-row.chk .lg-txt{text-decoration:line-through;color:var(--text3);}
+.mk-pill{font-size:10px;background:var(--bg3);color:var(--text3);padding:2px 7px;border-radius:10px;flex-shrink:0;margin-top:2px;}
+.collapsed .lg-row{display:none;}
+.lg-arrow{font-size:12px;color:var(--text3);margin-left:8px;transition:transform .2s;}
+.collapsed .lg-arrow{transform:rotate(-90deg);}
 
-  .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--border); }
-  .chip { font-size: 11px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); cursor: pointer; transition: all 0.15s; }
-  .chip:active { background: var(--blue-light); color: var(--blue-dark); border-color: var(--blue); }
-  .chat-input-row { display: flex; gap: 8px; }
-  .chat-input { flex: 1; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg2); color: var(--text); font-size: 14px; font-family: inherit; }
-  .chat-input:focus { outline: none; border-color: var(--blue); }
-  .send-btn { padding: 12px 16px; border-radius: var(--radius-sm); border: none; background: var(--blue); color: white; font-size: 15px; cursor: pointer; }
-  .send-btn:active { transform: scale(0.96); }
-  .send-btn:disabled { opacity: 0.5; }
+/* ── TOAST ── */
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:rgba(15,17,25,.92);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;}
 
-  /* FLASHCARDS */
-  .fc-filter { display: flex; gap: 6px; margin-bottom: 14px; }
-  .fc-filter button { flex: 1; padding: 8px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg2); color: var(--text2); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
-  .fc-filter button.on { background: var(--blue); color: white; border-color: var(--blue); }
-  .fc-wrap { perspective: 1200px; height: 220px; margin-bottom: 14px; cursor: pointer; }
-  .fc-inner { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4,0.2,0.2,1); position: relative; }
-  .fc-inner.flipped { transform: rotateY(180deg); }
-  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); border: 1.5px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; text-align: center; background: var(--bg2); box-shadow: var(--shadow); }
-  .fc-back { transform: rotateY(180deg); background: var(--blue-light); border-color: var(--blue); }
-  .fc-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: var(--text3); text-transform: uppercase; margin-bottom: 12px; }
-  .fc-q-text { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.5; }
-  .fc-a-text { font-size: 13px; color: var(--blue-dark); line-height: 1.65; }
-  .fc-tap-hint { font-size: 11px; color: var(--text3); margin-top: 14px; }
-  .fc-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .fc-nav { display: flex; gap: 8px; }
-  .fc-nav button, .fc-restart { padding: 10px 20px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg2); color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; }
-  .fc-nav button:active, .fc-restart:active { transform: scale(0.97); }
-  .fc-count { font-size: 13px; color: var(--text2); font-weight: 500; }
-  .fc-progress { display: flex; gap: 3px; }
-  .fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg3); }
-  .fc-dot.seen { background: var(--blue); }
-
-  /* QUIZ */
-  .quiz-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .quiz-prog-dots { display: flex; gap: 4px; }
-  .qpd { height: 5px; flex: 1; border-radius: 3px; background: var(--bg3); transition: background 0.2s; }
-  .qpd.ok { background: var(--green); }
-  .qpd.bad { background: var(--red); }
-  .qpd.cur { background: var(--blue); }
-  .quiz-score-label { font-size: 12px; font-weight: 600; color: var(--text2); }
-  .quiz-q { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.55; margin-bottom: 16px; }
-  .opt { width: 100%; text-align: left; padding: 13px 15px; margin-bottom: 9px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg2); color: var(--text); font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-  .opt:active:not(:disabled) { transform: scale(0.99); }
-  .opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); }
-  .opt.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
-  .opt.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
-  .quiz-fb { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
-  .quiz-fb.ok { background: var(--green-light); color: var(--green); border: 1px solid var(--green); }
-  .quiz-fb.bad { background: var(--red-light); color: var(--red); border: 1px solid var(--red); }
-  .next-btn { width: 100%; padding: 14px; border-radius: var(--radius-sm); border: none; background: var(--blue); color: white; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
-  .next-btn:active { transform: scale(0.99); }
-  .score-hero { text-align: center; padding: 30px 20px; }
-  .score-big { font-size: 64px; font-weight: 800; color: var(--blue); line-height: 1; }
-  .score-denom { font-size: 20px; color: var(--text2); margin-bottom: 8px; }
-  .score-msg { font-size: 15px; color: var(--text2); line-height: 1.5; margin-bottom: 24px; }
-  .retry-btn { width: 100%; padding: 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--blue); background: var(--bg2); color: var(--blue); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
-
-  /* LOGBOOK */
-  .log-group { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
-  .log-group-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border-bottom: 1px solid var(--border); }
-  .log-group-title { font-size: 14px; font-weight: 600; color: var(--text); }
-  .log-badge { font-size: 11px; padding: 3px 10px; border-radius: 12px; background: var(--bg3); color: var(--text2); font-weight: 500; }
-  .log-badge.done { background: var(--green-light); color: var(--green); }
-  .log-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; }
-  .log-item:last-child { border-bottom: none; }
-  .log-item:active { background: var(--bg3); }
-  .log-item.checked { opacity: 0.6; }
-  .log-cb { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border2); background: var(--bg3); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
-  .log-item.checked .log-cb { background: var(--blue); border-color: var(--blue); }
-  .log-cb svg { display: none; }
-  .log-item.checked .log-cb svg { display: block; }
-  .log-text { flex: 1; font-size: 13px; color: var(--text); line-height: 1.5; }
-  .log-item.checked .log-text { text-decoration: line-through; color: var(--text3); }
-  .marks-pill { font-size: 10px; background: var(--bg3); color: var(--text3); padding: 2px 7px; border-radius: 10px; flex-shrink: 0; margin-top: 2px; }
-  .overall-prog { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
-  .op-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
-  .op-pct { color: var(--blue); }
-  .op-bar { height: 10px; border-radius: 5px; background: var(--bg3); overflow: hidden; }
-  .op-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--blue-mid), var(--blue)); transition: width 0.4s; }
-  .collapsed .log-item { display: none; }
-
-  /* Toast */
-  #toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(24,30,46,0.92); color: white; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 9999; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
-  #toast.show { opacity: 1; }
+/* ── INSTALL BANNER ── */
+#ibanner{display:none;position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:12px 18px;border-radius:24px;font-size:13px;z-index:998;box-shadow:0 4px 20px rgba(24,95,165,.3);align-items:center;gap:10px;white-space:nowrap;}
+#ibanner .ib{background:#fff;color:var(--blue);border:none;border-radius:14px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+#ibanner .ix{background:none;border:none;color:rgba(255,255,255,.7);font-size:16px;cursor:pointer;padding:0 0 0 4px;}
 </style>
 </head>
 <body>
 
 <div id="toast"></div>
-<div id="installBanner">
-  📲 Install as app!
-  <button id="installBtn">Install</button>
-  <button class="close-x" onclick="document.getElementById('installBanner').style.display='none'">✕</button>
+<div id="ibanner">
+  📲 Add to home screen
+  <button class="ib" id="installBtn">Install</button>
+  <button class="ix" onclick="document.getElementById('ibanner').style.display='none'">✕</button>
 </div>
 
-<!-- Top Bar -->
+<!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-inner">
     <div>
       <div class="app-title">SDS 310 · Prosthodontics</div>
       <div class="app-sub">Taibah University · BDS Year 3 · 1447</div>
     </div>
-    <div class="offline-badge" id="offlineBadge">✓ Offline ready</div>
+    <div class="offline-pill">✓ Works offline</div>
   </div>
 </div>
 
-<!-- Main Content -->
+<!-- CONTENT -->
 <div class="content">
 
   <!-- HOME -->
-  <div id="sec-home" class="section active">
-    <div class="welcome-hero">
-      <h2>Welcome back 👋</h2>
+  <div id="sec-home" class="sec on">
+    <div class="hero">
+      <h2>Welcome 👋</h2>
       <p>Your complete study companion for Preclinical Removable Prosthodontics</p>
     </div>
-    <div id="home-overall" class="overall-prog">
-      <div class="op-label"><span>Logbook progress</span><span class="op-pct" id="home-pct">0%</span></div>
-      <div class="op-bar"><div class="op-fill" id="home-fill" style="width:0%"></div></div>
+    <div class="prog-wrap">
+      <div class="prog-row"><span>Logbook progress</span><span class="prog-pct" id="hpct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="hfill" style="width:0%"></div></div>
     </div>
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-num" id="stat-checked">0</div><div class="stat-label">Tasks done</div></div>
-      <div class="stat-card"><div class="stat-num" id="stat-cards">18</div><div class="stat-label">Flashcards</div></div>
-      <div class="stat-card"><div class="stat-num" id="stat-quiz">10</div><div class="stat-label">Quiz Qs</div></div>
+    <div class="stats">
+      <div class="sc"><div class="sc-n" id="s-done">0</div><div class="sc-l">Tasks done</div></div>
+      <div class="sc"><div class="sc-n">18</div><div class="sc-l">Flashcards</div></div>
+      <div class="sc"><div class="sc-n">10</div><div class="sc-l">Quiz Qs</div></div>
     </div>
-    <div class="section-label">Quick access</div>
-    <div class="quick-actions">
-      <div class="qa-btn" onclick="goTo('tutor')"><div class="qa-icon">🤖</div><div class="qa-label">AI Tutor</div><div class="qa-sub">Ask anything</div></div>
-      <div class="qa-btn" onclick="goTo('flashcards')"><div class="qa-icon">🃏</div><div class="qa-label">Flashcards</div><div class="qa-sub">18 cards</div></div>
-      <div class="qa-btn" onclick="goTo('quiz')"><div class="qa-icon">📝</div><div class="qa-label">Quiz</div><div class="qa-sub">Test yourself</div></div>
-      <div class="qa-btn" onclick="goTo('logbook')"><div class="qa-icon">✅</div><div class="qa-label">Logbook</div><div class="qa-sub">Track progress</div></div>
+    <div class="label">Quick access</div>
+    <div class="qa-grid">
+      <div class="qa" onclick="goTo('tutor')"><div class="qa-i">🤖</div><div class="qa-l">AI Tutor</div><div class="qa-s">Ask anything</div></div>
+      <div class="qa" onclick="goTo('flashcards')"><div class="qa-i">🃏</div><div class="qa-l">Flashcards</div><div class="qa-s">18 cards</div></div>
+      <div class="qa" onclick="goTo('quiz')"><div class="qa-i">📝</div><div class="qa-l">Quiz</div><div class="qa-s">Test yourself</div></div>
+      <div class="qa" onclick="goTo('logbook')"><div class="qa-i">✅</div><div class="qa-l">Logbook</div><div class="qa-s">Track progress</div></div>
     </div>
-    <div class="section-label">Assessment breakdown</div>
+    <div class="label">Grade distribution</div>
     <div class="card">
-      <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
-        <div style="display:flex; justify-content:space-between;"><span>Quizzes (×2)</span><strong style="color:var(--blue)">10%</strong></div>
-        <div style="display:flex; justify-content:space-between;"><span>Practical requirements</span><strong style="color:var(--blue)">30%</strong></div>
-        <div style="display:flex; justify-content:space-between;"><span>Mid-MCQs (end sem 1)</span><strong style="color:var(--blue)">20%</strong></div>
-        <div style="display:flex; justify-content:space-between;"><span>OSPE (final)</span><strong style="color:var(--blue)">5%</strong></div>
-        <div style="display:flex; justify-content:space-between;"><span>Practical exam (final)</span><strong style="color:var(--blue)">15%</strong></div>
-        <div style="border-top:1px solid var(--border); padding-top:8px; display:flex; justify-content:space-between;"><span>Final MCQs</span><strong style="color:var(--blue)">20%</strong></div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;"><span>Quizzes (×2)</span><strong style="color:var(--blue)">10%</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Practical requirements</span><strong style="color:var(--blue)">30%</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Mid-term MCQs</span><strong style="color:var(--blue)">20%</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>OSPE (final)</span><strong style="color:var(--blue)">5%</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Practical exam (final)</span><strong style="color:var(--blue)">15%</strong></div>
+        <div style="border-top:1px solid var(--border);padding-top:9px;display:flex;justify-content:space-between;"><span>Final MCQs</span><strong style="color:var(--blue)">20%</strong></div>
       </div>
     </div>
   </div>
 
   <!-- TUTOR -->
-  <div id="sec-tutor" class="section">
-    <div class="section-label">Select a topic</div>
-    <div class="topic-scroll" id="topicScroll">
-      <div class="topic-pill" onclick="selectTopic(this,'Wax Spacer — purpose, technique, tissue stops, extension and evaluation criteria for complete denture construction')"><div class="tp-icon">🦷</div><div class="tp-label">Wax Spacer</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Acrylic Special Tray — construction steps, optimal thickness, border finishing, handle placement, and evaluation criteria')"><div class="tp-icon">🧪</div><div class="tp-label">Special Tray</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Relief and Post Dam — relief position, thickness, post dam position, outline, depth and its function in complete denture')"><div class="tp-icon">💧</div><div class="tp-label">Post Dam</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Record Blocks for complete denture — maxillary and mandibular, arch form, occlusal plane, dimensions, wax rim position')"><div class="tp-icon">📐</div><div class="tp-label">Record Blocks</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Mounting casts using the Arbitrary Method on a dental articulator — face-bow, articulator adjustments, plaster mounting')"><div class="tp-icon">⚙️</div><div class="tp-label">Mounting Casts</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Setting up anterior and posterior artificial teeth — tooth arrangement, overjet, overbite, occlusal plane, midline, bilateral balanced occlusion, waxing up')"><div class="tp-icon">🪥</div><div class="tp-label">Tooth Setup</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Surveying the study cast for Removable Partial Denture — path of insertion, survey line, undercut measurement, tripoding')"><div class="tp-icon">📏</div><div class="tp-label">Surveying</div></div>
-      <div class="topic-pill" onclick="selectTopic(this,'Abutment tooth modifications for RPD — guiding planes, occlusal rest seats, cingulum rest, incisal rest, undercut creation')"><div class="tp-icon">🔬</div><div class="tp-label">Abutment Mods</div></div>
+  <div id="sec-tutor" class="sec">
+    <div class="label">Choose a topic</div>
+    <div class="tscroll" id="tscroll">
+      <div class="tpill" onclick="pickTopic(this,'Wax Spacer: purpose, technique, tissue stops, extension and evaluation criteria for complete denture')"><div class="tpill-i">🦷</div><div class="tpill-l">Wax Spacer</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Acrylic Special Tray: construction steps, optimal thickness (2-3mm), border finishing, handle placement, evaluation criteria')"><div class="tpill-i">🧪</div><div class="tpill-l">Special Tray</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Relief and Post Dam in complete denture: relief position, thickness, post dam position, outline, depth and function')"><div class="tpill-i">💧</div><div class="tpill-l">Post Dam</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Record Blocks: maxillary and mandibular, arch form, occlusal plane orientation, dimensions, wax rim height and position')"><div class="tpill-i">📐</div><div class="tpill-l">Record Blocks</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Mounting casts using the Arbitrary Method on a dental articulator: face-bow, articulator adjustment, mounting plaster')"><div class="tpill-i">⚙️</div><div class="tpill-l">Mounting Casts</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Setting up anterior and posterior artificial teeth: tooth arrangement, overjet, overbite, occlusal plane, midline, bilateral balanced occlusion, waxing up')"><div class="tpill-i">🪥</div><div class="tpill-l">Tooth Setup</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Surveying the study cast for RPD: path of insertion, survey line, undercut measurement, tripoding the cast')"><div class="tpill-i">📏</div><div class="tpill-l">Surveying</div></div>
+      <div class="tpill" onclick="pickTopic(this,'Abutment tooth modifications for RPD: guiding planes, occlusal rest seats, cingulum rest, incisal rest, undercut creation')"><div class="tpill-i">🔬</div><div class="tpill-l">Abutment Mods</div></div>
     </div>
-    <div class="chat-area">
-      <div class="chat-header"><div class="dot"></div><span>AI Tutor</span></div>
-      <div class="chat-body" id="chatBody"><p class="chat-placeholder">Select a topic above or type your question below to get started.</p></div>
-      <div class="quick-chips">
-        <span class="chip" onclick="quickChip('Evaluation criteria for this procedure')">Evaluation criteria</span>
-        <span class="chip" onclick="quickChip('Step-by-step procedure guide')">Step by step</span>
-        <span class="chip" onclick="quickChip('Common mistakes to avoid')">Common mistakes</span>
-        <span class="chip" onclick="quickChip('Why is this step clinically important?')">Why it matters</span>
+    <div class="chat-box">
+      <div class="chat-hd"><div class="dot"></div><span id="chatTopicLabel">AI Tutor — select a topic or ask below</span></div>
+      <div class="chat-body" id="chatBody"><p class="ph">Select a topic above, or type any prosthodontics question below.</p></div>
+      <div class="chips">
+        <span class="chip" onclick="doChip('What are the exact evaluation criteria and marks for this procedure?')">Evaluation criteria</span>
+        <span class="chip" onclick="doChip('Give me a step-by-step procedure guide')">Step by step</span>
+        <span class="chip" onclick="doChip('What are the most common mistakes students make in this procedure?')">Common mistakes</span>
+        <span class="chip" onclick="doChip('Why is this step clinically important for the final denture?')">Why it matters</span>
       </div>
     </div>
-    <div class="chat-input-row">
-      <input class="chat-input" id="chatInput" placeholder="Ask anything about prosthodontics..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <div class="inp-row">
+      <input class="txt-inp" id="chatInp" placeholder="Ask anything about prosthodontics…" onkeydown="if(event.key==='Enter')sendChat()"/>
       <button class="send-btn" id="sendBtn" onclick="sendChat()">↑</button>
     </div>
   </div>
 
   <!-- FLASHCARDS -->
-  <div id="sec-flashcards" class="section">
-    <div class="fc-filter">
-      <button class="on" onclick="setFC('all',this)">All (18)</button>
-      <button onclick="setFC('cd',this)">Complete denture</button>
-      <button onclick="setFC('rpd',this)">RPD</button>
+  <div id="sec-flashcards" class="sec">
+    <div class="fc-flt">
+      <button class="on" onclick="setFcCat('all',this)">All (18)</button>
+      <button onclick="setFcCat('cd',this)">Complete denture</button>
+      <button onclick="setFcCat('rpd',this)">RPD</button>
     </div>
-    <div class="fc-wrap" onclick="flipFC()">
-      <div class="fc-inner" id="fcInner">
-        <div class="fc-face"><div class="fc-tag">Question</div><div class="fc-q-text" id="fcQ">Loading...</div><div class="fc-tap-hint">Tap card to reveal answer</div></div>
-        <div class="fc-face fc-back"><div class="fc-tag">Answer</div><div class="fc-a-text" id="fcA"></div></div>
+    <!-- FIX: click on scene div, not fc-card, so the click always registers -->
+    <div class="fc-scene" id="fcScene" onclick="flipCard()">
+      <div class="fc-card" id="fcCard">
+        <div class="fc-front">
+          <div class="fc-tag">Question</div>
+          <div class="fc-q" id="fcQ">Loading…</div>
+          <div class="fc-hint">Tap card to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-tag">Answer</div>
+          <div class="fc-a" id="fcA">…</div>
+        </div>
       </div>
     </div>
-    <div class="fc-controls">
-      <div class="fc-nav">
-        <button onclick="fcNav(-1)">← Prev</button>
-        <button onclick="fcNav(1)">Next →</button>
-      </div>
-      <span class="fc-count" id="fcCount">1/18</span>
+    <div class="fc-ctrl">
+      <button class="fc-btn" onclick="fcMove(-1)">← Prev</button>
+      <span class="fc-cnt" id="fcCnt">1 / 18</span>
+      <button class="fc-btn" onclick="fcMove(1)">Next →</button>
     </div>
-    <div class="fc-progress" id="fcProgDots"></div>
+    <div class="fc-dots" id="fcDots"></div>
   </div>
 
   <!-- QUIZ -->
-  <div id="sec-quiz" class="section">
-    <div id="quizPlay">
-      <div class="quiz-topbar">
-        <div class="quiz-prog-dots" id="qProgDots"></div>
-        <div class="quiz-score-label" id="qScoreLbl">0/10</div>
+  <div id="sec-quiz" class="sec">
+    <div id="qPlay">
+      <div class="q-topbar">
+        <div class="q-dots" id="qDots"></div>
+        <span class="q-slbl" id="qSco">0/10</span>
       </div>
       <div class="card">
-        <div class="quiz-q" id="qText">Loading...</div>
+        <div class="q-txt" id="qTxt">Loading…</div>
         <div id="qOpts"></div>
-        <div class="quiz-fb" id="qFB" style="display:none"></div>
+        <div class="q-fb" id="qFB" style="display:none"></div>
         <button class="next-btn" id="qNext" style="display:none" onclick="nextQ()">Next →</button>
       </div>
     </div>
-    <div id="quizEnd" style="display:none">
-      <div class="card score-hero">
-        <div class="score-big" id="scoreBig"></div>
-        <div class="score-denom" id="scoreDenom"></div>
-        <div class="score-msg" id="scoreMsg"></div>
+    <div id="qEnd" style="display:none">
+      <div class="card score-box">
+        <div class="score-big" id="sBig">—</div>
+        <div class="score-den" id="sDen"></div>
+        <div class="score-msg" id="sMsg"></div>
         <button class="retry-btn" onclick="resetQuiz()">Try again ↺</button>
       </div>
     </div>
   </div>
 
   <!-- LOGBOOK -->
-  <div id="sec-logbook" class="section">
-    <div class="overall-prog">
-      <div class="op-label"><span>Overall completion</span><span class="op-pct" id="logPct">0%</span></div>
-      <div class="op-bar"><div class="op-fill" id="logFill" style="width:0%"></div></div>
+  <div id="sec-logbook" class="sec">
+    <div class="prog-wrap">
+      <div class="prog-row"><span>Overall completion</span><span class="prog-pct" id="lgPct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="lgFill" style="width:0%"></div></div>
     </div>
-    <div id="logbookBody"></div>
+    <div id="lgBody"></div>
   </div>
 
-</div>
+</div><!-- /content -->
 
-<!-- Bottom Nav -->
-<nav class="bottom-nav">
-  <button class="nav-item active" id="nav-home" onclick="goTo('home')">
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="ni on" id="nav-home" onclick="goTo('home')">
     <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><polyline points="9,21 9,12 15,12 15,21"/></svg>
     <span>Home</span>
   </button>
-  <button class="nav-item" id="nav-tutor" onclick="goTo('tutor')">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+  <button class="ni" id="nav-tutor" onclick="goTo('tutor')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     <span>Tutor</span>
   </button>
-  <button class="nav-item" id="nav-flashcards" onclick="goTo('flashcards')">
+  <button class="ni" id="nav-flashcards" onclick="goTo('flashcards')">
     <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
     <span>Cards</span>
   </button>
-  <button class="nav-item" id="nav-quiz" onclick="goTo('quiz')">
+  <button class="ni" id="nav-quiz" onclick="goTo('quiz')">
     <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
     <span>Quiz</span>
   </button>
-  <button class="nav-item" id="nav-logbook" onclick="goTo('logbook')">
-    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+  <button class="ni" id="nav-logbook" onclick="goTo('logbook')">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
     <span>Logbook</span>
   </button>
 </nav>
 
 <script>
-// ─── DATA ─────────────────────────────────────────────────────────
-const FLASHCARDS = [
-  {q:'What is the purpose of a wax spacer in complete denture construction?', a:'It creates ~2mm uniform space between the cast and special tray, ensuring even thickness of impression material for an accurate final impression.', cat:'cd'},
-  {q:'What are tissue stops in a wax spacer?', a:'Small areas where wax is removed to allow the tray to seat directly on the ridge, preventing the tray from being held away from tissue by impression material.', cat:'cd'},
-  {q:'What is the correct thickness of an acrylic special tray?', a:'Approximately 2–3mm. Too thin risks fracture; too thick wastes material and reduces space for impression material.', cat:'cd'},
-  {q:'What is the post dam (posterior palatal seal) and why is it needed?', a:'A groove carved at the posterior border of the maxillary denture at the vibrating line. It creates a seal against the soft palate, preventing air entry and improving retention.', cat:'cd'},
-  {q:'Where is relief wax placed in a maxillary complete denture?', a:'Over the midpalatal suture and any bony prominences (e.g. tori) to protect them from pressure and prevent denture instability.', cat:'cd'},
-  {q:'What are the ideal dimensions of a maxillary occlusal rim?', a:'Height ~22mm anteriorly, ~18mm posteriorly from ridge crest. Width ~8–10mm. Arch form should match the residual ridge.', cat:'cd'},
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const CARDS = [
+  {q:'What is the purpose of a wax spacer?', a:'Creates ~2mm uniform space between cast and special tray, ensuring even thickness of impression material for an accurate final impression.', cat:'cd'},
+  {q:'What are tissue stops in a wax spacer?', a:'Areas where wax is removed so the tray seats directly on the ridge, preventing the tray from being held away from tissue by impression material.', cat:'cd'},
+  {q:'What is the correct thickness of an acrylic special tray?', a:'Approximately 2–3mm. Too thin risks fracture; too thick reduces space for impression material and wastes acrylic.', cat:'cd'},
+  {q:'What is the post dam and why is it needed?', a:'A groove at the posterior border of the maxillary denture at the vibrating line. Creates a seal against the soft palate to prevent air entry and improve retention.', cat:'cd'},
+  {q:'Where is relief wax placed in a maxillary complete denture?', a:'Over the midpalatal suture and bony prominences (e.g. tori) to protect them from pressure and prevent denture instability.', cat:'cd'},
+  {q:'What are the ideal dimensions of a maxillary occlusal rim?', a:'Height ~22mm anteriorly, ~18mm posteriorly from the ridge crest. Width ~8–10mm. Arch form should follow the residual ridge.', cat:'cd'},
   {q:'What does "mounting casts using the arbitrary method" mean?', a:'Attaching casts to an articulator using a face-bow transfer (estimated hinge axis) rather than measuring the true hinge axis — gives an approximate occlusal relationship.', cat:'cd'},
-  {q:'What is overjet vs overbite in anterior tooth setup?', a:'Overjet: horizontal distance between upper and lower anteriors (~2mm). Overbite: vertical overlap of upper over lower anteriors (~2mm).', cat:'cd'},
-  {q:'What is the "six relationship" in posterior tooth setup?', a:'Each upper posterior tooth occludes with two lower teeth, distributing contacts bilaterally — this achieves bilateral balanced occlusion needed for complete denture stability.', cat:'cd'},
-  {q:'What is the purpose of bilateral balanced occlusion in complete dentures?', a:'Contact on both sides in all excursive movements prevents the denture from tipping or lifting off the ridge, providing stability and retention.', cat:'cd'},
-  {q:'What is surveying a study cast for RPD?', a:'Using a dental surveyor to determine the most favorable path of insertion, identify undercuts, mark the survey line on each abutment, and record tripod points.', cat:'rpd'},
-  {q:'What is a survey line (clasp line)?', a:'The line drawn by the surveyor carbon marker at the greatest convexity of an abutment tooth at a given tilt — divides the tooth into supra-bulge (above) and infra-bulge (below).', cat:'rpd'},
-  {q:'What is tripoding a cast?', a:'Making three reference marks at equal levels on the cast base so the original tilt — and therefore identical survey line — can be reproduced if the cast is re-surveyed later.', cat:'rpd'},
-  {q:'What is a guiding plane in RPD?', a:'A flat vertical surface on an abutment tooth (proximal surfaces) that contacts the RPD framework during insertion/removal — controls the path of insertion and improves retention.', cat:'rpd'},
-  {q:'What are the requirements for an occlusal rest seat?', a:'Spoon-shaped, ≥1.5mm deep, with a floor sloping toward the center of the tooth (apically) to transmit forces along the long axis of the abutment.', cat:'rpd'},
-  {q:'Cingulum rest vs incisal rest — where are each placed?', a:'Cingulum rest: on the lingual ridge of anterior teeth. Incisal rest: on the incisal edge. Both transmit occlusal load to the abutment tooth axially.', cat:'rpd'},
-  {q:'What is the typical undercut depth for a cast cobalt-chromium clasp?', a:'0.25mm. More undercut over-stresses the tooth; less undercut provides inadequate retention.', cat:'rpd'},
-  {q:'What factors guide path of insertion selection during RPD surveying?', a:'Guiding planes, distribution of undercuts, soft tissue interferences, esthetics, and the need for equal undercuts on abutments on both sides of the arch.', cat:'rpd'},
+  {q:'What is overjet vs overbite?', a:'Overjet: horizontal distance between upper and lower anterior teeth (~2mm). Overbite: vertical overlap of upper over lower anteriors (~2mm).', cat:'cd'},
+  {q:'What is the "six relationship" in posterior tooth setup?', a:'Each upper posterior tooth occludes with two lower teeth — distributing contacts bilaterally for bilateral balanced occlusion.', cat:'cd'},
+  {q:'Why is bilateral balanced occlusion needed in complete dentures?', a:'Contact on both sides in all excursive movements prevents the denture from tipping or lifting off the ridge, ensuring stability and retention.', cat:'cd'},
+  {q:'What is surveying a study cast for RPD?', a:'Using a dental surveyor to determine the most favorable path of insertion, identify undercuts, mark the survey line on abutments, and tripod the cast.', cat:'rpd'},
+  {q:'What is a survey line (clasp line)?', a:'The line drawn by the surveyor carbon marker at the greatest convexity of an abutment tooth — divides the tooth into supra-bulge (above) and infra-bulge (below) zones.', cat:'rpd'},
+  {q:'What is tripoding a cast?', a:'Making 3 reference marks at equal levels on the cast base so the original tilt and identical survey line can be reproduced if re-surveyed.', cat:'rpd'},
+  {q:'What is a guiding plane in RPD?', a:'A flat vertical surface prepared on the proximal surface of an abutment tooth that contacts the RPD framework — controls path of insertion and improves retention and stability.', cat:'rpd'},
+  {q:'What are the requirements for an occlusal rest seat?', a:'Spoon-shaped, ≥1.5mm deep, floor sloping toward the center of the tooth (apically) to transmit forces along the long axis of the abutment.', cat:'rpd'},
+  {q:'Cingulum rest vs incisal rest — where are each?', a:'Cingulum rest: on the lingual ridge of anterior teeth. Incisal rest: on the incisal edge. Both transmit occlusal load axially to the abutment.', cat:'rpd'},
+  {q:'What undercut depth is used for a cast cobalt-chromium clasp?', a:'0.25mm. More over-stresses the tooth; less provides inadequate retention.', cat:'rpd'},
+  {q:'What factors guide path of insertion selection in RPD surveying?', a:'Guiding planes, undercut distribution, soft tissue interference, esthetics, and need for equal undercuts on abutments on both sides of the arch.', cat:'rpd'},
 ];
 
 const QUIZ = [
-  {q:'Which component of the wax spacer prevents the tray from sinking into the impression material?', opts:['Wax adaptation','Tissue stops','Outline drawing','Spacer extension'], ans:1, exp:'Tissue stops are areas where wax is removed, letting the tray rest directly on the ridge so the tray-to-tissue distance stays uniform.'},
-  {q:'The post dam is placed at the junction of the hard and soft palate. Its primary function is to:', opts:['Improve esthetics','Form a peripheral seal and improve retention','Reduce denture weight','Support anterior teeth'], ans:1, exp:'The post dam creates a seal at the vibrating line, preventing air from breaking the suction that retains the maxillary complete denture.'},
-  {q:'When constructing an acrylic special tray, the handle should be placed:', opts:['On the posterior border','Centered anteriorly for easy manipulation','Over the crest of the ridge','At the hamular notch'], ans:1, exp:'The anterior handle allows the clinician to insert, manipulate, and remove the tray comfortably while taking an impression.'},
-  {q:'In the arbitrary mounting method, which instrument transfers the maxillary cast to the articulator?', opts:['Willis gauge','Boley gauge','Face-bow','Vernier caliper'], ans:2, exp:'A face-bow records the spatial relationship of the maxillary arch to the skull (approximately to the TMJ) and transfers it to the articulator.'},
-  {q:'The maxillary occlusal rim should be parallel anteriorly to the ___ and posteriorly to the ___:', opts:['Frankfort plane; mandibular plane','Interpupillary line; ala-tragus (Camper\'s) line','Occlusal plane; sagittal plane','Ridge crest; horizontal plane'], ans:1, exp:'Anteriorly the rim parallels the interpupillary line; posteriorly it parallels the ala-tragus line — replicating the natural occlusal plane orientation.'},
-  {q:'During surveying, "tripoding the cast" ensures:', opts:['Equal undercuts on both sides','The original tilt and survey line can be reproduced','Proper relief areas are identified','The path of insertion is vertical'], ans:1, exp:'Tripoding records three reference points at the same surveyor level so the identical tilt can be re-established if the cast needs re-surveying.'},
-  {q:'What occlusal scheme is required for a complete denture?', opts:['Class II canine guidance','Bilateral balanced occlusion','Unilateral balanced occlusion','Group function'], ans:1, exp:'Complete dentures require bilateral balanced occlusion — contact on both sides in all excursive movements — to prevent denture tipping.'},
-  {q:'The floor of an occlusal rest seat should be inclined:', opts:['Perpendicular to the long axis','Toward the center of the tooth (apically)','Away from the edentulous area','Parallel to the occlusal plane'], ans:1, exp:'A sloping floor directs occlusal forces along the long axis of the abutment tooth, preventing the harmful horizontal stresses that could rock the tooth.'},
-  {q:'What is the minimum required depth for an occlusal rest seat?', opts:['0.5 mm','1 mm','1.5 mm','2 mm'], ans:2, exp:'A minimum depth of 1.5mm provides sufficient metal bulk in the rest to prevent distortion under functional occlusal loading.'},
-  {q:'The mandibular record block height is set:', opts:['Always at 22mm anteriorly','Based on the Frankfort plane','In relation to the maxillary rim to establish vertical dimension of occlusion','Equal to the maxillary rim height'], ans:2, exp:'The mandibular rim is adjusted relative to the maxillary rim to establish the correct vertical dimension of occlusion and centric jaw relationship.'},
+  {q:'Which component of the wax spacer prevents the tray from sinking into the impression material?',
+   opts:['Wax adaptation','Tissue stops','Outline drawing','Spacer extension'], ans:1,
+   exp:'Tissue stops are areas where wax is removed, letting the tray rest directly on the ridge so the tray-to-tissue distance stays uniform.'},
+  {q:'The post dam is placed at the hard-soft palate junction. Its primary function is to:',
+   opts:['Improve esthetics','Form a peripheral seal and improve retention','Reduce denture weight','Support the anterior teeth'], ans:1,
+   exp:'The post dam creates a seal at the vibrating line, preventing air from breaking the suction that retains the maxillary complete denture.'},
+  {q:'When constructing an acrylic special tray, the handle should be placed:',
+   opts:['On the posterior border','Centered anteriorly for easy manipulation','Over the crest of the ridge','At the hamular notch'], ans:1,
+   exp:'The anterior handle allows the clinician to insert, manipulate, and remove the tray comfortably during impression-taking.'},
+  {q:'In the arbitrary mounting method, which instrument transfers the maxillary cast to the articulator?',
+   opts:['Willis gauge','Boley gauge','Face-bow','Vernier caliper'], ans:2,
+   exp:'A face-bow records the spatial relationship of the maxillary arch to the skull (approximately to the TMJ) and transfers this to the articulator.'},
+  {q:'The maxillary occlusal rim should be parallel anteriorly to the ___ and posteriorly to the ___:',
+   opts:['Frankfort plane; mandibular plane','Interpupillary line; ala-tragus (Camper\'s) line','Occlusal plane; sagittal plane','Ridge crest; horizontal plane'], ans:1,
+   exp:'Anteriorly the rim parallels the interpupillary line; posteriorly it parallels the ala-tragus line, replicating the natural occlusal plane.'},
+  {q:'During surveying, "tripoding the cast" ensures:',
+   opts:['Equal undercuts on both sides','The original tilt and survey line can be reproduced','Proper relief areas are identified','The path of insertion is vertical'], ans:1,
+   exp:'Tripoding records 3 reference points at the same surveyor level so the identical tilt can be re-established for any future re-surveying.'},
+  {q:'What occlusal scheme is required for a complete denture?',
+   opts:['Class II canine guidance','Bilateral balanced occlusion','Unilateral balanced occlusion','Group function'], ans:1,
+   exp:'Complete dentures require bilateral balanced occlusion — contact on both sides in all excursive movements — to prevent the denture from tipping.'},
+  {q:'The floor of an occlusal rest seat should be inclined:',
+   opts:['Perpendicular to the long axis','Toward the center of the tooth (apically)','Away from the edentulous area','Parallel to the occlusal plane'], ans:1,
+   exp:'A sloping floor directs occlusal forces along the long axis of the abutment tooth, preventing harmful horizontal stresses.'},
+  {q:'What is the minimum required depth for an occlusal rest seat?',
+   opts:['0.5 mm','1 mm','1.5 mm','2 mm'], ans:2,
+   exp:'A minimum depth of 1.5mm provides sufficient metal bulk in the rest to resist distortion under functional occlusal loading.'},
+  {q:'The mandibular record block height is set:',
+   opts:['Always at 22mm anteriorly','Based on the Frankfort plane','In relation to the maxillary rim to establish VDO','Equal to the maxillary rim height'], ans:2,
+   exp:'The mandibular rim is adjusted relative to the maxillary rim to establish the correct vertical dimension of occlusion (VDO) and centric jaw relationship.'},
 ];
 
 const LOGBOOK = [
-  { group:'A — Complete Denture', collapsed:false, items:[
+  {group:'A — Complete Denture', items:[
     {t:'Mx & Md: Draw outline of denture bearing area', m:'1+1'},
     {t:'Mx & Md: Wax spacer adaptation to cast', m:'1+1'},
     {t:'Mx & Md: Wax spacer extension correct', m:'2+2'},
     {t:'Mx & Md: Tissue stops present', m:'1+1'},
     {t:'Mx & Md: Acrylic resin — optimal thickness', m:'1+1'},
     {t:'Mx & Md: Special tray adaptation to cast', m:'1+1'},
-    {t:'Mx & Md: Tray border finishing to outline', m:'1+1'},
-    {t:'Mx & Md: Handle/finger rest positioned', m:'1+1'},
+    {t:'Mx & Md: Tray border finishing to desired outline', m:'1+1'},
+    {t:'Mx & Md: Handle/finger rest positioned correctly', m:'1+1'},
     {t:'Relief — position and outline correct', m:'2'},
     {t:'Relief — thickness adequate', m:'2'},
     {t:'Post dam — position and outline correct', m:'3'},
     {t:'Post dam — depth adequate', m:'3'},
-    {t:'Mx record block — proper arch form & extensions', m:'2'},
+    {t:'Mx record block — proper arch form and extensions', m:'2'},
     {t:'Mx record block — wax rim dimensions and position on ridge', m:'3'},
     {t:'Mx record block — anterior occlusal plane (interpupillary)', m:'1'},
     {t:'Mx record block — posterior occlusal plane (ala-tragus)', m:'1'},
-    {t:'Md record block — arch form, plane, and height', m:'5'},
+    {t:'Md record block — arch form, plane height and occlusal plane', m:'5'},
     {t:'Mounting — articulator adjustments correct', m:'2'},
-    {t:'Mounting — casts occluded and luted securely', m:'2'},
-    {t:'Mounting — maxillary cast to upper member', m:'2'},
-    {t:'Mounting — mandibular cast to lower member', m:'2'},
-    {t:'Anterior teeth — overjet, overbite, midline, plane', m:'6'},
-    {t:'Anterior teeth — anteroposterior position', m:'2'},
-    {t:'Posterior teeth — tooth-to-ridge and occlusal plane', m:'2'},
-    {t:'Posterior teeth — max intercuspation and six relationship', m:'2'},
+    {t:'Mounting — casts occluded accurately and luted securely', m:'2'},
+    {t:'Mounting — maxillary cast attached to upper member', m:'2'},
+    {t:'Mounting — mandibular cast attached to lower member', m:'2'},
+    {t:'Anterior teeth — overjet, overbite, midline, occlusal plane', m:'6'},
+    {t:'Anterior teeth — anteroposterior position (Mx & Md)', m:'2'},
+    {t:'Posterior teeth — tooth-to-ridge relation and occlusal plane', m:'2'},
+    {t:'Posterior teeth — maximum intercuspation and six relationship', m:'2'},
     {t:'Posterior teeth — vertical dimension maintained', m:'1'},
     {t:'Waxing up quality', m:'5'},
   ]},
-  { group:'B — Removable Partial Denture', collapsed:false, items:[
-    {t:'Cast adjusted to zero-tilt', m:'2'},
+  {group:'B — Removable Partial Denture', items:[
+    {t:'Cast adjusted to zero-tilt (occlusal plane leveled)', m:'2'},
     {t:'Path of insertion selected and justified', m:'2'},
-    {t:'Survey line marked on all abutments', m:'2'},
-    {t:'Undercuts measured with gauges', m:'2'},
-    {t:'Cast tripoded correctly', m:'2'},
-    {t:'Guiding plane — flat, correct orientation', m:'2'},
-    {t:'Occlusal rest seat — outline, depth ≥1.5mm, floor inclination', m:'2'},
-    {t:'Cingulum rest prepared correctly', m:'2'},
-    {t:'Incisal rest prepared correctly', m:'2'},
+    {t:'Survey line clearly marked on all abutments', m:'2'},
+    {t:'Undercuts measured with appropriate gauges', m:'2'},
+    {t:'Cast tripoded correctly for reproducibility', m:'2'},
+    {t:'Guiding plane — flat vertical surface, correct orientation', m:'2'},
+    {t:'Occlusal rest seat — outline, depth ≥1.5mm, floor inclination correct', m:'2'},
+    {t:'Cingulum rest prepared correctly on anterior abutment', m:'2'},
+    {t:'Incisal rest prepared at correct position', m:'2'},
     {t:'Undercut created at correct depth (0.25mm)', m:'2'},
   ]},
 ];
 
-// ─── STATE ─────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
 let currentTab = 'home';
-let selectedTopic = '';
-let fcIdx = 0, fcCat = 'all', fcSeen = new Set();
-let qIdx = 0, qAnswers = [], qData = [], qShuffled = [];
-let checkStates = JSON.parse(localStorage.getItem('sds310_checks')||'{}');
-let installPrompt = null;
+let activeTopic = '';
+let fcIdx = 0, fcCat = 'all', fcFlipped = false;
+let qIdx = 0, qData = [], qAnswers = [];
+let checks = {};
+let deferredInstall = null;
 
-// ─── NAV ─────────────────────────────────────────────────────────
+try { checks = JSON.parse(localStorage.getItem('sds310v2') || '{}'); } catch(e){}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
 function goTo(tab) {
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
-  document.getElementById('sec-'+tab).classList.add('active');
-  document.getElementById('nav-'+tab).classList.add('active');
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b => b.classList.remove('on'));
+  document.getElementById('sec-' + tab).classList.add('on');
+  document.getElementById('nav-' + tab).classList.add('on');
   currentTab = tab;
-  if(tab==='flashcards') renderFC();
-  if(tab==='quiz') { if(qData.length===0) initQuiz(); renderQ(); }
-  if(tab==='logbook') renderLogbook();
-  if(tab==='home') updateHome();
+  if (tab === 'flashcards') renderFC();
+  if (tab === 'quiz') { if (!qData.length) startQuiz(); renderQ(); }
+  if (tab === 'logbook') renderLogbook();
+  if (tab === 'home') updateHome();
 }
 
-// ─── HOME ─────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════
 function updateHome() {
-  const total = LOGBOOK.reduce((s,g)=>s+g.items.length, 0);
-  const done = Object.values(checkStates).filter(Boolean).length;
-  const pct = total ? Math.round(done/total*100) : 0;
-  document.getElementById('home-pct').textContent = pct+'%';
-  document.getElementById('home-fill').style.width = pct+'%';
-  document.getElementById('stat-checked').textContent = done;
+  const total = LOGBOOK.reduce((s, g) => s + g.items.length, 0);
+  const done = Object.values(checks).filter(Boolean).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('hpct').textContent = pct + '%';
+  document.getElementById('hfill').style.width = pct + '%';
+  document.getElementById('s-done').textContent = done;
 }
 
-// ─── TUTOR ─────────────────────────────────────────────────────────
-function selectTopic(el, topic) {
-  document.querySelectorAll('.topic-pill').forEach(p=>p.classList.remove('sel'));
+// ═══════════════════════════════════════════════
+// AI TUTOR  — FIX: proper headers for Anthropic API
+// ═══════════════════════════════════════════════
+function pickTopic(el, topic) {
+  document.querySelectorAll('.tpill').forEach(p => p.classList.remove('sel'));
   el.classList.add('sel');
-  selectedTopic = topic;
-  callAI(`You are an expert dental education tutor for SDS 310 Preclinical Removable Prosthodontics at Taibah University. Explain: "${topic}". Include: purpose/rationale, step-by-step technique, key evaluation criteria (from the logbook), common mistakes, and one memorable clinical tip. Be concise and educational. Use "→" for list items. Under 280 words.`);
+  activeTopic = topic;
+  document.getElementById('chatTopicLabel').textContent = el.querySelector('.tpill-l').textContent;
+  askAI(`You are an expert dental education tutor for SDS 310 Preclinical Removable Prosthodontics at Taibah University. Explain this topic for a 3rd-year BDS student: "${topic}". Structure your response as: 1) Purpose/rationale (1-2 sentences), 2) Key steps (use → for each), 3) Evaluation criteria and common mistakes. Keep it under 260 words. Be clear and educational.`);
 }
-function quickChip(q) {
-  if(!selectedTopic) { showToast('Please select a topic first'); return; }
-  callAI(`Dental tutor for SDS 310 at Taibah University. Topic: "${selectedTopic}". Question: "${q}". Concise answer, under 180 words. Use → for lists.`);
+
+function doChip(q) {
+  if (!activeTopic) { toast('Please select a topic first'); return; }
+  askAI(`You are a dental education tutor for SDS 310 at Taibah University. The student is studying: "${activeTopic}". Answer this question: "${q}". Be concise and clinically accurate. Under 200 words. Use → bullets for lists.`);
 }
+
 function sendChat() {
-  const inp = document.getElementById('chatInput');
+  const inp = document.getElementById('chatInp');
   const v = inp.value.trim();
-  if(!v) return;
+  if (!v) return;
   inp.value = '';
-  callAI(`Dental education tutor for SDS 310 Preclinical Removable Prosthodontics at Taibah University. Student asks: "${v}". Accurate, educational answer. Under 250 words. Use → for lists.`);
+  askAI(`You are a dental education tutor for SDS 310 Preclinical Removable Prosthodontics at Taibah University, Medina, Saudi Arabia. Answer this student question: "${v}". Be accurate and educational. Under 250 words. Use → bullets for lists.`);
 }
-async function callAI(prompt) {
+
+async function askAI(prompt) {
   const body = document.getElementById('chatBody');
   const btn = document.getElementById('sendBtn');
   btn.disabled = true;
-  body.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+  body.innerHTML = '<div class="typing"><b></b><b></b><b></b></div>';
+
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 800,
+        messages: [{ role: 'user', content: prompt }]
+      })
     });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || 'API error ' + res.status);
+    }
+
     const data = await res.json();
-    const text = data.content.map(c=>c.text||'').join('');
-    const html = text
-      .split('\n').map(l => l.startsWith('→') ? `<div class="bullet">${l}</div>` : `<p>${l}</p>`)
-      .join('').replace(/<p><\/p>/g,'');
-    body.innerHTML = html;
-  } catch(e) {
-    body.innerHTML = '<p style="color:var(--red)">Connection failed. Please check your internet and try again.</p>';
+    const text = (data.content || []).map(c => c.text || '').join('').trim();
+
+    if (!text) throw new Error('Empty response');
+
+    // Render: lines starting with → become bullet divs, others become paragraphs
+    const lines = text.split('\n');
+    let html = '';
+    for (const line of lines) {
+      const t = line.trim();
+      if (!t) continue;
+      if (t.startsWith('→') || t.startsWith('-') || t.match(/^\d+\./)) {
+        html += `<div class="blt">${t.replace(/^[-→]\s*/,'').replace(/^\d+\.\s*/,'')}</div>`;
+      } else {
+        html += `<p>${t}</p>`;
+      }
+    }
+    body.innerHTML = html || '<p>No response received.</p>';
+
+  } catch (e) {
+    body.innerHTML = `<p style="color:var(--red)">⚠ ${e.message || 'Connection failed. Please check your internet and try again.'}</p>`;
   }
   btn.disabled = false;
 }
 
-// ─── FLASHCARDS ─────────────────────────────────────────────────────
-function getCards() { return fcCat==='all'?FLASHCARDS:FLASHCARDS.filter(c=>c.cat===fcCat); }
-function renderFC() {
+// ═══════════════════════════════════════════════
+// FLASHCARDS  — FIX: decouple flip from re-render
+// ═══════════════════════════════════════════════
+function getCards() {
+  return fcCat === 'all' ? CARDS : CARDS.filter(c => c.cat === fcCat);
+}
+
+function loadCard() {
+  // Only update text content and counter — do NOT touch classList.flipped here
   const cards = getCards();
-  const c = cards[fcIdx % cards.length];
+  const idx = fcIdx % cards.length;
+  const c = cards[idx];
   document.getElementById('fcQ').textContent = c.q;
   document.getElementById('fcA').textContent = c.a;
-  document.getElementById('fcCount').textContent = (fcIdx%cards.length+1)+' / '+cards.length;
-  document.getElementById('fcInner').classList.remove('flipped');
-  const dots = document.getElementById('fcProgDots');
-  dots.innerHTML = '';
-  cards.forEach((_,i)=>{
-    const d=document.createElement('div');
-    d.className='fc-dot'+(fcSeen.has(fcCat+'_'+i)?' seen':'');
-    dots.appendChild(d);
+  document.getElementById('fcCnt').textContent = (idx + 1) + ' / ' + cards.length;
+  renderDots(cards, idx);
+}
+
+function renderDots(cards, idx) {
+  const d = document.getElementById('fcDots');
+  d.innerHTML = '';
+  cards.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'fc-dot' + (i < idx ? ' seen' : '');
+    d.appendChild(dot);
   });
 }
-function flipFC() { document.getElementById('fcInner').classList.toggle('flipped'); fcSeen.add(fcCat+'_'+(fcIdx%getCards().length)); renderFC(); }
-function fcNav(d) { const cards=getCards(); fcIdx=(fcIdx+d+cards.length)%cards.length; renderFC(); }
-function setFC(cat,el) { fcCat=cat; fcIdx=0; fcSeen=new Set(); document.querySelectorAll('.fc-filter button').forEach(b=>b.classList.remove('on')); el.classList.add('on'); renderFC(); }
 
-// ─── QUIZ ─────────────────────────────────────────────────────────
-function initQuiz() { qData=[...QUIZ].sort(()=>Math.random()-0.5); qAnswers=new Array(qData.length).fill(null); qIdx=0; }
+function renderFC() {
+  // Reset flip state when first entering the section
+  fcFlipped = false;
+  document.getElementById('fcCard').classList.remove('flipped');
+  loadCard();
+}
+
+function flipCard() {
+  // FIX: just toggle the flip — never call loadCard here
+  fcFlipped = !fcFlipped;
+  document.getElementById('fcCard').classList.toggle('flipped', fcFlipped);
+}
+
+function fcMove(dir) {
+  const cards = getCards();
+  fcIdx = (fcIdx + dir + cards.length) % cards.length;
+  // FIX: reset flip state on navigation, then load
+  fcFlipped = false;
+  document.getElementById('fcCard').classList.remove('flipped');
+  loadCard();
+}
+
+function setFcCat(cat, el) {
+  fcCat = cat;
+  fcIdx = 0;
+  document.querySelectorAll('.fc-flt button').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  renderFC();
+}
+
+// ═══════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════
+function startQuiz() {
+  qData = [...QUIZ].sort(() => Math.random() - 0.5);
+  qAnswers = new Array(qData.length).fill(null);
+  qIdx = 0;
+}
+
 function renderQ() {
   const q = qData[qIdx];
-  document.getElementById('qText').textContent=(qIdx+1)+'. '+q.q;
-  const opts=document.getElementById('qOpts');
-  opts.innerHTML='';
-  q.opts.forEach((o,i)=>{
-    const b=document.createElement('button');
-    b.className='opt'; b.textContent=o;
-    b.onclick=()=>answerQ(i);
+  document.getElementById('qTxt').textContent = (qIdx + 1) + '. ' + q.q;
+
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = o;
+    b.onclick = () => pickAnswer(i);
     opts.appendChild(b);
   });
-  document.getElementById('qFB').style.display='none';
-  document.getElementById('qNext').style.display='none';
-  const dots=document.getElementById('qProgDots');
-  dots.innerHTML='';
-  qData.forEach((_,i)=>{
-    const d=document.createElement('div');
-    d.className='qpd'+(i===qIdx?' cur':qAnswers[i]!==null?(qAnswers[i]===qData[i].ans?' ok':' bad'):'');
+
+  document.getElementById('qFB').style.display = 'none';
+  document.getElementById('qNext').style.display = 'none';
+
+  // Progress dots
+  const dots = document.getElementById('qDots');
+  dots.innerHTML = '';
+  qData.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'qd' + (i === qIdx ? ' cur' : qAnswers[i] !== null ? (qAnswers[i] === qData[i].ans ? ' ok' : ' bad') : '');
     dots.appendChild(d);
   });
-  const sc=qAnswers.filter((a,i)=>a!==null&&a===qData[i].ans).length;
-  document.getElementById('qScoreLbl').textContent=sc+'/'+qData.length;
-  document.getElementById('quizPlay').style.display='block';
-  document.getElementById('quizEnd').style.display='none';
+
+  const sc = qAnswers.filter((a, i) => a !== null && a === qData[i].ans).length;
+  document.getElementById('qSco').textContent = sc + '/' + qData.length;
+  document.getElementById('qPlay').style.display = 'block';
+  document.getElementById('qEnd').style.display = 'none';
 }
-function answerQ(i) {
-  if(qAnswers[qIdx]!==null) return;
-  qAnswers[qIdx]=i;
-  const q=qData[qIdx];
-  document.querySelectorAll('.opt').forEach((b,idx)=>{
-    b.disabled=true;
-    if(idx===q.ans) b.classList.add('correct');
-    else if(idx===i&&i!==q.ans) b.classList.add('wrong');
+
+function pickAnswer(i) {
+  if (qAnswers[qIdx] !== null) return;
+  qAnswers[qIdx] = i;
+  const q = qData[qIdx];
+  document.querySelectorAll('.opt').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === q.ans) b.classList.add('correct');
+    else if (idx === i && i !== q.ans) b.classList.add('wrong');
   });
-  const fb=document.getElementById('qFB');
-  fb.style.display='block';
-  fb.className='quiz-fb '+(i===q.ans?'ok':'bad');
-  fb.textContent=(i===q.ans?'✓ Correct! ':'✗ Incorrect. ')+q.exp;
-  const nb=document.getElementById('qNext');
-  nb.style.display='block';
-  nb.textContent=qIdx<qData.length-1?'Next →':'See results';
+  const fb = document.getElementById('qFB');
+  fb.style.display = 'block';
+  fb.className = 'q-fb ' + (i === q.ans ? 'ok' : 'bad');
+  fb.textContent = (i === q.ans ? '✓ Correct! ' : '✗ Incorrect. ') + q.exp;
+  const nb = document.getElementById('qNext');
+  nb.style.display = 'block';
+  nb.textContent = qIdx < qData.length - 1 ? 'Next →' : 'See results';
 }
+
 function nextQ() {
   qIdx++;
-  if(qIdx>=qData.length) showScore();
+  if (qIdx >= qData.length) showScore();
   else renderQ();
 }
-function showScore() {
-  const sc=qAnswers.filter((a,i)=>a===qData[i].ans).length;
-  const pct=Math.round(sc/qData.length*100);
-  document.getElementById('scoreBig').textContent=sc;
-  document.getElementById('scoreDenom').textContent='out of '+qData.length;
-  document.getElementById('scoreMsg').textContent=pct>=80?'Excellent! You are well prepared for the evaluation.':pct>=60?'Good work. Review the questions you missed.':'Keep studying — revisit your logbook and flashcards.';
-  document.getElementById('quizPlay').style.display='none';
-  document.getElementById('quizEnd').style.display='block';
-}
-function resetQuiz() { initQuiz(); renderQ(); }
 
-// ─── LOGBOOK ─────────────────────────────────────────────────────────
-function saveChecks() { localStorage.setItem('sds310_checks',JSON.stringify(checkStates)); updateHome(); }
+function showScore() {
+  const sc = qAnswers.filter((a, i) => a === qData[i].ans).length;
+  const pct = Math.round(sc / qData.length * 100);
+  document.getElementById('sBig').textContent = sc;
+  document.getElementById('sDen').textContent = 'out of ' + qData.length + ' (' + pct + '%)';
+  document.getElementById('sMsg').textContent =
+    pct >= 80 ? '🎉 Excellent! You are well prepared for the evaluation.' :
+    pct >= 60 ? '👍 Good work. Review the questions you missed.' :
+    '📚 Keep studying — revisit your logbook and flashcards.';
+  document.getElementById('qPlay').style.display = 'none';
+  document.getElementById('qEnd').style.display = 'block';
+}
+
+function resetQuiz() {
+  startQuiz();
+  renderQ();
+}
+
+// ═══════════════════════════════════════════════
+// LOGBOOK
+// ═══════════════════════════════════════════════
+function saveChecks() {
+  try { localStorage.setItem('sds310v2', JSON.stringify(checks)); } catch(e) {}
+  updateHome();
+}
+
 function renderLogbook() {
-  const body = document.getElementById('logbookBody');
-  body.innerHTML='';
-  let total=0, done=0;
-  LOGBOOK.forEach((grp,gi)=>{
-    total+=grp.items.length;
-    const grpDone=grp.items.filter((_,i)=>checkStates[gi+'_'+i]).length;
-    done+=grpDone;
-    const div=document.createElement('div');
-    div.className='log-group';
-    const header=document.createElement('div');
-    header.className='log-group-header';
-    header.innerHTML=`<span class="log-group-title">${grp.group}</span><span class="log-badge${grpDone===grp.items.length?' done':''}">${grpDone}/${grp.items.length}</span>`;
-    header.onclick=()=>{ div.classList.toggle('collapsed'); };
-    div.appendChild(header);
-    grp.items.forEach((item,i)=>{
-      const key=gi+'_'+i;
-      const row=document.createElement('div');
-      row.className='log-item'+(checkStates[key]?' checked':'');
-      row.innerHTML=`<div class="log-cb"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div><div class="log-text">${item.t}</div><div class="marks-pill">${item.m}M</div>`;
-      row.onclick=()=>{
-        checkStates[key]=!checkStates[key];
+  const body = document.getElementById('lgBody');
+  body.innerHTML = '';
+  let total = 0, done = 0;
+
+  LOGBOOK.forEach((grp, gi) => {
+    const grpDone = grp.items.filter((_, i) => checks[gi + '_' + i]).length;
+    total += grp.items.length;
+    done += grpDone;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'lg-group';
+
+    const hd = document.createElement('div');
+    hd.className = 'lg-hd';
+    hd.innerHTML = `<span class="lg-hd-t">${grp.group}</span><div style="display:flex;align-items:center;gap:6px"><span class="lg-badge${grpDone === grp.items.length ? ' done' : ''}">${grpDone}/${grp.items.length}</span><span class="lg-arrow">▼</span></div>`;
+    hd.onclick = () => wrap.classList.toggle('collapsed');
+    wrap.appendChild(hd);
+
+    grp.items.forEach((item, i) => {
+      const key = gi + '_' + i;
+      const row = document.createElement('div');
+      row.className = 'lg-row' + (checks[key] ? ' chk' : '');
+      row.innerHTML = `
+        <div class="lg-cb">
+          <svg class="ck-icon" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2,6 5,9 10,3"/>
+          </svg>
+        </div>
+        <div class="lg-txt">${item.t}</div>
+        <div class="mk-pill">${item.m}M</div>`;
+      row.onclick = () => {
+        checks[key] = !checks[key];
         saveChecks();
         renderLogbook();
       };
-      div.appendChild(row);
+      wrap.appendChild(row);
     });
-    body.appendChild(div);
+
+    body.appendChild(wrap);
   });
-  const pct=total?Math.round(done/total*100):0;
-  document.getElementById('logPct').textContent=pct+'%';
-  document.getElementById('logFill').style.width=pct+'%';
+
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('lgPct').textContent = pct + '%';
+  document.getElementById('lgFill').style.width = pct + '%';
 }
 
-// ─── TOAST ─────────────────────────────────────────────────────────
-function showToast(msg) {
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-// ─── PWA INSTALL ─────────────────────────────────────────────────────
-window.addEventListener('beforeinstallprompt',e=>{
+// ═══════════════════════════════════════════════
+// PWA INSTALL
+// ═══════════════════════════════════════════════
+window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
-  installPrompt=e;
-  setTimeout(()=>{ document.getElementById('installBanner').style.display='flex'; },1500);
+  deferredInstall = e;
+  setTimeout(() => { document.getElementById('ibanner').style.display = 'flex'; }, 2000);
 });
-document.getElementById('installBtn').onclick=async()=>{
-  if(!installPrompt) return;
-  installPrompt.prompt();
-  const res=await installPrompt.userChoice;
-  if(res.outcome==='accepted') showToast('App installed successfully!');
-  document.getElementById('installBanner').style.display='none';
+document.getElementById('installBtn').onclick = async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  const { outcome } = await deferredInstall.userChoice;
+  if (outcome === 'accepted') toast('App installed! ✓');
+  document.getElementById('ibanner').style.display = 'none';
+  deferredInstall = null;
 };
-window.addEventListener('appinstalled',()=>{ showToast('SDS 310 app installed!'); document.getElementById('installBanner').style.display='none'; });
+window.addEventListener('appinstalled', () => { toast('SDS 310 installed! ✓'); });
 
-// ─── INIT ─────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
 updateHome();
-initQuiz();
+startQuiz();
+loadCard(); // pre-load first card text without entering section
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>console.log("SW registered")).catch(e=>console.log("SW error",e));}</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
 </body>
 </html>
